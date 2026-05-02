@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <title>主页 - Y</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #555555;
+            font-family: SF Pro Display, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        #SplashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .LogoGroup {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;  
+            will-change: transform, opacity;
+        }
+
+        .Label {
+            font-size: 1rem;
+            letter-spacing: 0.3rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .Name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: 0.6rem;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .Animate {
+            opacity: 1 !important; 
+            visibility: visible !important; 
+            animation: SplashEffect 2s ease-in-out forwards;
+        }
+
+        @keyframes SplashEffect {
+            0% { opacity: 0; transform: scale(0.92) translateY(10px); filter: blur(10px); }
+            15% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+            85% { opacity: 1; transform: scale(1.05) translateY(0); filter: blur(0px); }
+            100% { opacity: 0; transform: scale(1.1) translateY(-10px); filter: blur(5px); }
+        }
+
+        #MainContent {
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+            transition: opacity 1s ease-in-out;
+        }
+
+        .ShowContent { opacity: 1 !important; }
+
+        h1 { font-size: 3rem; margin-bottom: 20px; color: #444444; }
+        .Button {
+            padding: 10px 30px;
+            border: 1px solid #000000;
+            background: transparent;
+            padding: 10px 20px;
+            margin: 10px;
+            border: 2px solid #000000;
+            border-radius: 30px;
+            background-color: #000000;
+            color: #FFFFFF;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+        .Button:hover { background: #000000; color: #FFFFFF; }
+        .Button i {
+            margin-right: 10px;
+        }
+
+        .Container { 
+            position: relative; 
+            width: 300px; 
+            height: 150px; 
+            text-align: center; 
+        }
+
+        .LeftText { 
+            position: absolute; 
+            top: 10%; 
+            left: 10%; 
+            font-size: 20px; 
+            padding: 10px; 
+        }
+
+        .RightText { 
+            position: absolute; 
+            bottom: 10%; 
+            right: 10%; 
+            font-size: 20px; 
+            padding: 10px; 
+        }
+
+        .Slash { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%;
+            height: 100%;
+            transform: rotate(-45deg);
+            transform-origin: center center; 
+            z-index: 1; 
+        }
+
+        .Slash::before { 
+            content: '/'; 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%) rotate(45deg); 
+            font-size: 50px; 
+            color: #FFFFFF; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="SplashScreen">
+        <div class="LogoGroup" id="FirstLogo">
+            <div class="Name">黑影</div> 
+            <div class="Label">特别制作</div>
+        </div>
+        <div class="LogoGroup" id="SecondLogo">
+            <div class="Name"><img src="Cloudflare.png" alt="Cloudflare Logo"></div>
+            <div class="Name">Cloudflare</div> 
+            <div class="Label">协助运维</div>
+        </div>
+        <div class="LogoGroup" id="ThirdLogo">
+            <div class="Container"> 
+                <div class="LeftText">保留所有权利。</div> 
+                <div class="Slash"></div> 
+                <div class="RightText">All rights reserved.</div> 
+            </div>
+        </div>
+    </div>
+
+    <div id="MainContent">
+        <!--Insert Website Page Here-->
+    </div>
+
+    <script>
+        const Logo = [
+            document.getElementById('FirstLogo'),
+            document.getElementById('SecondLogo'),
+            document.getElementById('ThirdLogo'),
+        ];
+        const Splash = document.getElementById('SplashScreen');
+        const Content = document.getElementById('MainContent');
+
+        async function StartSequence() {
+            for (let i = 0; i < Logo.length; i++) {
+                Logo[i].classList.add('Animate');
+                await new Promise(r => setTimeout(r, 2000)); 
+                Logo[i].classList.remove('Animate');
+            }
+
+            Splash.style.transition = "opacity 1.5s ease";
+            Splash.style.opacity = "0";  
+
+            setTimeout(() => {
+                Splash.style.display = "none";
+                Content.classList.add('ShowContent');
+            }, 1500); 
+        }
+
+        window.onload = () => StartSequence();
+    </script>
+</body>
+</html>
