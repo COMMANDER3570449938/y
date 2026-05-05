@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="Viewport" content="width=device-width, initial-scale=1.0">
     <title>Lab Data System</title>
     <style>
         :root {
@@ -21,27 +21,27 @@
         }
 
         /* 全局背景扫描线 (保留) */
-        .global-scanline {
+        .GlobalScanline {
             position: fixed; width: 100%; height: 6px;
             background: rgba(0, 255, 65, 0.1); 
             top: 0; z-index: 100;
             pointer-events: none;
-            animation: global-scan 8s linear infinite;
+            animation: GlobalScan 8s linear infinite;
         }
 
-        @keyframes global-scan {
+        @keyframes GlobalScan {
             0% { top: -10%; }
             100% { top: 110%; }
         }
 
-        .grid-bg {
+        .GridBg {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background-image: linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
                               linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
             background-size: 50px 50px; z-index: -1;
         }
 
-        .terminal {
+        .Terminal {
             width: 680px; padding: 45px;
             border: 1px solid var(--primary-color);
             background: rgba(0, 5, 0, 0.9);
@@ -49,37 +49,37 @@
             position: relative; transition: all 0.5s ease;
         }
 
-        .terminal.authorized {
+        .Terminal.Authorized {
             border-color: var(--access-blue);
             box-shadow: inset 0 0 30px rgba(0, 212, 255, 0.2);
             color: var(--access-blue);
         }
 
-        .header h1 { 
+        .Header h1 { 
             font-size: 24px; letter-spacing: 10px; text-align: center; margin: 0;
             text-transform: uppercase;
         }
 
         /* 核心图标区域 */
-        .icon-box {
+        .IconBox {
             text-align: center; font-size: 50px; margin: 20px 0;
             transition: all 0.5s ease;
         }
 
-        .status-panel {
+        .StatusPanel {
             margin: 20px 0; padding: 15px;
             border: 1px solid rgba(0, 255, 65, 0.2);
             font-size: 13px; line-height: 1.6;
             background: rgba(0, 40, 0, 0.2);
         }
 
-        .terminal.authorized .status-panel {
+        .Terminal.Authorized .StatusPanel {
             border-color: rgba(0, 212, 255, 0.3);
             background: rgba(0, 20, 40, 0.3);
         }
 
         /* 生物识别按钮 */
-        .bio-button {
+        .BioButton {
             display: block; width: 260px; margin: 30px auto;
             padding: 18px; background: transparent;
             border: 2px solid var(--primary-color);
@@ -90,24 +90,24 @@
             letter-spacing: 2px;
         }
 
-        .bio-button:hover {
+        .BioButton:hover {
             background: rgba(0, 255, 65, 0.15);
             box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
         }
 
-        .bio-button:active {
+        .BioButton:active {
             transform: translateY(2px);
             background: var(--primary-color);
             color: var(--bg-color);
         }
 
         /* 授权内容 */
-        #data-vault { display: none; margin-top: 20px; }
-        .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; }
-        .data-item { border: 1px solid rgba(0, 212, 255, 0.2); padding: 8px; }
+        #DataVault { display: none; margin-top: 20px; }
+        .DataGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; }
+        .DataItem { border: 1px solid rgba(0, 212, 255, 0.2); padding: 8px; }
         
-        .flicker { animation: flicker-anim 0.1s infinite; }
-        @keyframes flicker-anim {
+        .Flicker { animation: FlickerAnim 0.1s infinite; }
+        @keyframes FlickerAnim {
             0% { opacity: 1; } 50% { opacity: 0.8; } 100% { opacity: 0.9; }
         }
 
@@ -115,34 +115,34 @@
 </head>
 <body>
 
-<div class="global-scanline"></div>
-<div class="grid-bg"></div>
+<div class="GlobalScanline"></div>
+<div class="GridBg"></div>
 
-<div class="terminal" id="mainTerminal">
-    <div class="header">
-        <h1 id="titleText">您正在访问的内容属于高度机密</h1>
-        <p style="text-align: center; font-size: 25px; opacity: 0.6;">生物特征校验正在进行中</p>
+<div class="Terminal" id="MainTerminal">
+    <div class="Header">
+        <h1 id="TitleText">您正在访问的内容属于高度机密</h1>
+        <p style="text-align: center; font-size: 18px; opacity: 0.6;">生物特征校验程序激活</p>
     </div>
 
     <!-- 图标部分 -->
-    <div class="icon-box" id="mainIcon">🧬</div>
+    <div class="IconBox" id="MainIcon">🧬</div>
 
-    <div class="status-panel" id="statusBox">
+    <div class="StatusPanel" id="StatusBox">
         [ 系统信息 ]<br>
         > 节点: 已屏蔽<br>
         > 自动防御系统: 已就绪<br>
         > 等待授权信号...
     </div>
 
-    <button class="bio-button" id="authBtn">
+    <button class="BioButton" id="AuthButton">
         生物特征识别
     </button>
 
-    <div id="data-vault">
-        <div class="data-grid">
-            <div class="data-item">保密级别: 绝密</div>
-            <div class="data-item">实验室温度: 4.2 K</div>
-            <div class="data-item">能源余量: 94%</div>
+    <div id="DataVault">
+        <div class="DataGrid">
+            <div class="DataItem">保密级别: 绝密</div>
+            <div class="DataItem">实验室温度: 4.2 K</div>
+            <div class="DataItem">能源余量: 94%</div>
         </div>
         <div style="margin-top: 20px; font-size: 12px; border-top: 1px solid rgba(0,212,255,0.2); padding-top: 10px;">
             您已被授权访问.
@@ -151,34 +151,34 @@
 </div>
 
 <script>
-    const authBtn = document.getElementById('authBtn');
-    const mainTerminal = document.getElementById('mainTerminal');
-    const statusBox = document.getElementById('statusBox');
-    const dataVault = document.getElementById('data-vault');
-    const titleText = document.getElementById('titleText');
-    const mainIcon = document.getElementById('mainIcon');
+    const AuthButton = document.getElementById('AuthButton');
+    const MainTerminal = document.getElementById('MainTerminal');
+    const StatusBox = document.getElementById('StatusBox');
+    const DataVault = document.getElementById('DataVault');
+    const TitleText = document.getElementById('TitleText');
+    const MainIcon = document.getElementById('MainIcon');
 
-    authBtn.addEventListener('click', () => {
-        authBtn.innerText = "识别中...";
+    AuthButton.addEventListener('click', () => {
+        AuthButton.innerText = "识别中...";
         
         setTimeout(() => {
-            authBtn.style.display = 'none';
-            mainTerminal.classList.add('authorized');
-            titleText.innerText = "ACCESS GRANTED";
-            titleText.classList.add('flicker');
+            AuthButton.style.display = 'none';
+            MainTerminal.classList.add('Authorized');
+            TitleText.innerText = "ACCESS GRANTED";
+            TitleText.classList.add('Flicker');
 
             // 切换图标
-            mainIcon.innerText = "☣️";
-            mainIcon.style.textShadow = "0 0 15px var(--access-blue)";
+            MainIcon.innerText = "☣️";
+            MainIcon.style.textShadow = "0 0 15px var(--access-blue)";
 
-            statusBox.innerHTML = `
+            StatusBox.innerHTML = `
                 [ 访问已授权 ]<br>
                 > 身份: *** (ID: 2026003)<br>
                 > 授权时长: 04:59:59<br>
                 > 核心数据库连接成功。
             `;
 
-            dataVault.style.display = 'block';
+            DataVault.style.display = 'block';
         }, 800);
     });
 </script>
