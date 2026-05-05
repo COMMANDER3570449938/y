@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Storage</title>
+    <title>Lab Data System</title>
     <style>
         :root {
             --primary-color: #00ff41;
@@ -60,8 +60,14 @@
             text-transform: uppercase;
         }
 
+        /* 核心图标区域 */
+        .icon-box {
+            text-align: center; font-size: 50px; margin: 20px 0;
+            transition: all 0.5s ease;
+        }
+
         .status-panel {
-            margin: 30px 0; padding: 15px;
+            margin: 20px 0; padding: 15px;
             border: 1px solid rgba(0, 255, 65, 0.2);
             font-size: 13px; line-height: 1.6;
             background: rgba(0, 40, 0, 0.2);
@@ -72,9 +78,9 @@
             background: rgba(0, 20, 40, 0.3);
         }
 
-        /* 生物识别按钮 - 纯粹点击版 */
+        /* 生物识别按钮 */
         .bio-button {
-            display: block; width: 260px; margin: 40px auto;
+            display: block; width: 260px; margin: 30px auto;
             padding: 18px; background: transparent;
             border: 2px solid var(--primary-color);
             color: var(--primary-color);
@@ -95,7 +101,7 @@
             color: var(--bg-color);
         }
 
-        /* 授权后显示的内容 */
+        /* 授权内容 */
         #data-vault { display: none; margin-top: 20px; }
         .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; }
         .data-item { border: 1px solid rgba(0, 212, 255, 0.2); padding: 8px; }
@@ -114,10 +120,12 @@
 
 <div class="terminal" id="mainTerminal">
     <div class="header">
-        <h1 id="titleText">您正在访问高度机密内容</h1>
-        <p style="text-align: center; font-size: 10px; opacity: 0.6;">生物特征校验已启动</p>
-        <p style="text-align: center; font-size: 10px; opacity: 0.6;">未被授权的访问将被定位、抹除</p>
+        <h1 id="titleText">您正在访问的内容属于高度机密</h1>
+        <p style="text-align: center; font-size: 25px; opacity: 0.6;">生物特征校验正在进行中</p>
     </div>
+
+    <!-- 图标部分 -->
+    <div class="icon-box" id="mainIcon">🧬</div>
 
     <div class="status-panel" id="statusBox">
         [ 系统信息 ]<br>
@@ -132,7 +140,7 @@
 
     <div id="data-vault">
         <div class="data-grid">
-            <div class="data-item">研究级别: 绝密</div>
+            <div class="data-item">保密级别: 绝密</div>
             <div class="data-item">实验室温度: 4.2 K</div>
             <div class="data-item">能源余量: 94%</div>
         </div>
@@ -148,21 +156,24 @@
     const statusBox = document.getElementById('statusBox');
     const dataVault = document.getElementById('data-vault');
     const titleText = document.getElementById('titleText');
+    const mainIcon = document.getElementById('mainIcon');
 
     authBtn.addEventListener('click', () => {
-        // 按钮点击反馈
         authBtn.innerText = "识别中...";
         
         setTimeout(() => {
-            // 切换状态
             authBtn.style.display = 'none';
             mainTerminal.classList.add('authorized');
             titleText.innerText = "ACCESS GRANTED";
             titleText.classList.add('flicker');
 
+            // 切换图标
+            mainIcon.innerText = "☣️";
+            mainIcon.style.textShadow = "0 0 15px var(--access-blue)";
+
             statusBox.innerHTML = `
                 [ 访问已授权 ]<br>
-                > 身份: *** (ID: 2026004)<br>
+                > 身份: *** (ID: 2026003)<br>
                 > 授权时长: 04:59:59<br>
                 > 核心数据库连接成功。
             `;
