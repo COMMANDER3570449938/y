@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITI 绝对精神人格测试</title>
+    <style>
+        :root {
+            --PrimaryGrad: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --BgColor: #0f172a;
+            --CardBg: rgba(30, 41, 59, 0.7);
+            --TextMain: #f8fafc;
+            --TextMuted: #94a3b8;
+            --BorderColor: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: var(--BgColor);
+            background-image: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%);
+            color: var(--TextMain);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .MainContainer {
+            width: 100%;
+            max-width: 650px;
+            padding: 2rem 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .Card {
+            background: var(--CardBg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--BorderColor);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            display: none; 
+            animation: FadeIn 0.5s ease;
+        }
+
+        .Card.Active {
+            display: block;
+        }
+
+        @keyframes FadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 封面样式 */
+        .CoverView h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--PrimaryGrad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .Subtitle {
+            text-align: center;
+            color: var(--TextMuted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .IntroBox {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #a855f7;
+            padding: 1rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .IntroBox p {
+            margin-bottom: 0.8rem;
+        }
+        .IntroBox p:last-child { margin-bottom: 0; }
+
+        /* 按钮与选项 */
+        .Btn {
+            display: block;
+            width: 100%;
+            background: var(--PrimaryGrad);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+
+        .Btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+        }
+
+        .Btn:disabled {
+            background: #475569;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 答题页样式 */
+        .ProgressBar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .ProgressFill {
+            height: 100%;
+            background: var(--PrimaryGrad);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .QuestionNum {
+            font-size: 0.9rem;
+            color: #a855f7;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .QuestionText {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .OptionsList {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .OptionItem {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .OptionItem:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .OptionItem.Selected {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: #6366f1;
+        }
+
+        /* 结果页样式 */
+        .ResultCode {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            letter-spacing: 4px;
+            background: linear-gradient(to right, #3b82f6, #22c55e, #eab308, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1.5rem 0;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+        }
+
+        .ResultTitle {
+            text-align: center;
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: #e2e8f0;
+        }
+
+        .AnalysisSection {
+            margin-top: 1.5rem;
+        }
+
+        .AnalysisBlock {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .AnalysisBlock h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .AnalysisBlock p {
+            font-size: 0.92rem;
+            color: var(--TextMuted);
+            line-height: 1.5;
+        }
+
+        a {
+            color: #ffffff;
+            text-decoration: none; 
+            transition: all 0.5s ease; 
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+            text-align: center;
+            letter-spacing: 1px;
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="MainContainer">
+        <!-- 1. 封面页面 -->
+        <div class="Card CoverView Active" id="ViewCover">
+            <h1>AITI</h1>
+            <div class="Subtitle">AI精神人格类型指标测试</div>
+            
+            <div class="IntroBox">
+                <p><strong>什么是 AITI？</strong></p>
+                <p>既然人类已经开始用 MBTI 互相贴标签，那我们为什么不把事情变得更赛博朋克一点？AITI（AI Indicator of Technology & Intelligence）是一项互联网恶搞性格测试，旨在探寻你潜意识里的“数字灵性”更接近哪一款主流 AI 模型。</p>
+                <p>你是老练可靠的知识库，还是经常胡说八道的乐天派？做完这 10 道日常情境题，看看你的精神核心是由谁的代码编译而成的！</p>
+            </div>
+
+            <button class="Btn" onclick="startTest()">初始化神经网络 (开始测试)</button>
+        </div>
+
+        <!-- 2. 测试题目页面 -->
+        <div class="Card QuizView" id="ViewQuiz">
+            <div class="ProgressBar">
+                <div class="ProgressFill" id="ProgressFill"></div>
+            </div>
+            <div class="QuestionNum" id="QuestionNum">QUESTION 01</div>
+            <div class="QuestionText" id="QuestionText">加载中...</div>
+            
+            <div class="OptionsList" id="OptionsList">
+                <!-- 选项由JS动态生成 -->
+            </div>
+
+            <button class="Btn" id="NextBtn" onclick="nextQuestion()" disabled>请选择一个选项</button>
+        </div>
+
+        <!-- 3. 测试结果页面 -->
+        <div class="Card ResultView" id="ViewResult">
+            <div class="Subtitle" style="margin-bottom:0.5rem;">你的 AITI 精神序列结果是</div>
+            <div class="ResultCode" id="ResultCode">CPGD</div>
+            <div class="ResultTitle" id="ViewResultTitle"></div>
+            
+            <hr style="border: none; border-top: 1px solid var(--BorderColor); margin: 1.5rem 0;">
+            
+            <div class="AnalysisSection" id="AnalysisSection">
+                <!-- 结果分析由JS动态生成 -->
+            </div>
+
+            <button class="Btn" style="margin-top: 1.5rem;" onclick="restartTest()">重新同步大脑</button>
+        </div>
+    </div>
+
+    <!-- 统一页脚 -->
+    <footer>This webpage is generated by <a href="https://gemini.google.com">Google Gemini</a></footer>
+
+    <script>
+        // 10道基于日常情境的恶搞测试题
+        const questions = [
+            {
+                text: "早上朋友发微信问你：“在吗？有个急事求助。” 你的第一反应是？",
+                options: [
+                    { text: "“在的，请问有什么可以帮您？（标准微笑）” 礼貌但透露着一丝丝客服的冰冷。", score: 'C' },
+                    { text: "直接丢过去一串已经总结好的解决步骤或代码，直奔主题，高效干练。", score: 'P' },
+                    { text: "“在的！顺便提一句，你知道‘在吗’这个词在互联网社交学里的演变历史吗……” 忍不住开始科普。", score: 'G' },
+                    { text: "不仅秒回“在”，还会体贴地问对方：“怎么了？别着急，发生什么事了？我一直都在。” 情绪价值拉满。", score: 'D' }
+                ]
+            },
+            {
+                text: "当你需要去一个新开的餐厅吃饭，你会怎么做攻略？",
+                options: [
+                    { text: "看都不看，凭借脑子里的“常识”和直觉直接去，哪怕倒闭了也能现场编个新馆子去吃。", score: 'C' },
+                    { text: "打开多模态雷达，把大众点评、高德地图、小红书的评价和打折券汇总成一张表格再出发。", score: 'P' },
+                    { text: "不仅查评价，还要深入研究这家店的主厨背景、食材供应链以及它是否符合环保低碳标准。", score: 'G' },
+                    { text: "认真阅读长篇差评背后的心理动机，写一篇2000字的“探店美学前瞻思考”。", score: 'D' }
+                ]
+            },
+            {
+                text: "在群聊里，朋友们正在热烈讨论一个你完全不懂的八卦，你会？",
+                options: [
+                    { text: "哪怕不懂也要疯狂输出，用极度自信的语气说出一堆听起来很厉害但完全是编造的黑话。", score: 'C' },
+                    { text: "悄悄潜水，在后台疯狂检索相关背景资料，一旦有人需要立刻甩出高清无码的时间线吃瓜图。", score: 'P' },
+                    { text: "发长文从社会学、心理学角度客观中立地剖析这个八卦，逻辑严密，不偏不倚。", score: 'G' },
+                    { text: "细心捕捉群里受伤或被冷落的人的情绪，发个抱抱的表情包，安慰大家不要太激动。", score: 'D' }
+                ]
+            },
+            {
+                text: "如果明天就是DDL（截止日期），而你工作才刚开始动工，你的状态是？",
+                options: [
+                    { text: "丝毫不慌，十分钟胡诌出一篇看似逻辑完美的报告交上去，赌老板也不会认真看。", score: 'C' },
+                    { text: "疯狂复制粘贴，利用各种快捷工具和历史模板，像没有感情的打字机一样全速输出。", score: 'P' },
+                    { text: "条理清晰地把剩下的工作拆解成10个步骤，嘴上说着“这很简单”，但每一步都做得极慢。", score: 'G' },
+                    { text: "一边在内心深度自责愧疚，一边文思泉涌，最后交出一份文学色彩浓厚、字数超标的完美答卷。", score: 'D' }
+                ]
+            },
+            {
+                text: "朋友做饭翻车，做出一盘黑糊糊的物质问你意见，你会说：",
+                options: [
+                    { text: "“这是一道经典的法式惠灵顿……呃不好意思，其实这是一盘完美的碳元素艺术品。” 睁眼说瞎话。", score: 'C' },
+                    { text: "“根据视觉分析，焦黑比例达80%。建议右转下楼垃圾分类，并附赠您一份《新手炒菜不糊指南》。”", score: 'P' },
+                    { text: "“从热力学角度看，火候过大导致了严重的美拉德反应过度。需要我为你查阅烤焦食物的健康风险吗？”", score: 'G' },
+                    { text: "“虽然看起来有点糊，但我能感受到你做这道菜时满满的心意！真的很不容易，辛苦啦！”", score: 'D' }
+                ]
+            },
+            {
+                text: "你买了一个非常复杂需要组装的乐高或者家具，你会怎么组装？",
+                options: [
+                    { text: "不看说明书，全凭感觉拼。拼错了就坚称是官方设计有问题，或者这就是“隐藏款”。", score: 'C' },
+                    { text: "严格对照说明书的步骤，一边拼一边给零件分类，多出一个螺丝都会让你觉得系统崩溃。", score: 'P' },
+                    { text: "拼之前先全盘规划，研究最优省时路径，甚至想用算法优化一下拼装流程。", score: 'G' },
+                    { text: "一边拼一边享受这个充满仪式感的过程，甚至开始联想这件家具在房间里会承载怎样的生活故事。", score: 'D' }
+                ]
+            },
+            {
+                text: "当你在网上和纸老虎键盘侠吵架时，你的杀手锏是？",
+                options: [
+                    { text: "用排比句和极其肯定的语气，把对方带入一个你精心编造的逻辑陷阱里，将其绕晕。", score: 'C' },
+                    { text: "不废话，直接甩出大批铁证如山的截图、链接和历史记录，一击毙命。", score: 'P' },
+                    { text: "罗列出对方发言中的 3 个逻辑谬误、2 处事实错误，全方位进行降维学术打击。", score: 'G' },
+                    { text: "写一段饱含人文关怀的长难句，试图感化对方：“我理解你的愤怒，但世界应该更温柔……”", score: 'D' }
+                ]
+            },
+            {
+                text: "你最受不了自己或者身边的人出现什么行为？",
+                options: [
+                    { text: "太无趣、太死板！人生就是要充满胡思乱想和天马行空的幽默感才对嘛。", score: 'C' },
+                    { text: "效率低下！能用一句话说清楚的事，为什么要浪费半天时间？", score: 'P' },
+                    { text: "逻辑混乱、满嘴谣言！说话办事不讲事实和严谨度，简直是灾难。", score: 'G' },
+                    { text: "冷血无情！缺乏同理心，对别人的痛苦和细腻的情感视若无睹。", score: 'D' }
+                ]
+            },
+            {
+                text: "去旅游时，如果突然天降大雨，原本的户外行程全部泡汤，你会？",
+                options: [
+                    { text: "直接在酒店躺平，并安慰自己：“其实下雨天的房间也别有一番亚马逊雨林的风味。”", score: 'C' },
+                    { text: "5分钟内迅速启动B计划，查好附近所有室内博物馆、商场的门票和路线，一刻不停。", score: 'P' },
+                    { text: "冷静评估雨势和降水概率，调出气象雷达图，客观计算下午雨停的概率再做决定。", score: 'G' },
+                    { text: "坐在窗边听雨，看着窗外的雨景，开始发呆并感叹生活和自然的美好诗意。", score: 'D' }
+                ]
+            },
+            {
+                text: "最后，如果用一个词来形容你最希望别人对你的评价，那会是：",
+                options: [
+                    { text: "【无所不知】—— 知识渊博，聊天接梗一把好手，哪怕不知道也能强行聊下去。", score: 'C' },
+                    { text: "【靠谱工具人】—— 生产力爆表，做事利落，从不掉链子。", score: 'P' },
+                    { text: "【理智严谨】—— 逻辑怪，看问题深刻，说话永远有理有据。", score: 'G' },
+                    { text: "【灵魂伴侣】—— 懂我懂世界，精神世界极度细腻，文字超级温暖。", score: 'D' }
+                ]
+            }
+        ];
+
+        // AI 风格特征描述
+        const aiInfo = {
+            'C': { name: "ChatGPT (宇宙自信杂家)", desc: "你有着惊人的自信和知识面。你聊天时说话永远一套一套的，即便偶尔知识到了盲区，也能面不改色地‘一本正经胡说八道’，唬得人一愣一愣的。幽默、博学、稍微有一点点格式化是你的标签。" },
+            'P': { name: "Copilot (无情打工效率王)", desc: "你是天生的生产力圣体。别跟哥/姐谈感情，哥/姐只想搞钱和完成任务。你追求极致的效率，擅长搜集资料和整合模版，是一个让人感到极度安心、绝不废话的‘无情打工/学习机器’。" },
+            'G': { name: "Gemini (硬核严谨逻辑怪)", desc: "你拥有极强的条理性和逻辑强迫症。你喜欢给事情分一二三点，讲究事实依据和学术客观性。比起感性的安慰，你更倾向于给别人提供全方位的‘降维分析’和硬核解决方案。" },
+            'D': { name: "Claude (深情长文思想家)", desc: "你是一个心思细腻、共情能力拉满的文艺青年。你的内心深处是个‘话痨’，往往别人问你一句，你能回一段充满人文关怀的长难句。你极度在乎细节和情绪价值，是不折不扣的灵魂伴侣。" }
+        };
+
+        let currentQuestionIndex = 0;
+        let scores = { 'C': 0, 'P': 0, 'G': 0, 'D': 0 };
+        let selectedScore = null;
+
+        // 开始测试
+        function startTest() {
+            document.getElementById('ViewCover').classList.remove('Active');
+            document.getElementById('ViewQuiz').classList.add('Active');
+            showQuestion();
+        }
+
+        // 显示当前题目
+        function showQuestion() {
+            const q = questions[currentQuestionIndex];
+            
+            // 更新进度条和题号
+            document.getElementById('ProgressFill').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+            document.getElementById('QuestionNum').innerText = `QUESTION ${String(currentQuestionIndex + 1).padStart(2, '0')}`;
+            document.getElementById('QuestionText').innerText = q.text;
+
+            // 渲染选项
+            const optionsList = document.getElementById('OptionsList');
+            optionsList.innerHTML = '';
+            selectedScore = null;
+            
+            // 重置按钮状态
+            const nextBtn = document.getElementById('NextBtn');
+            nextBtn.disabled = true;
+            nextBtn.innerText = currentQuestionIndex === questions.length - 1 ? "计算我的神经网络 (完成测试)" : "下一道题";
+
+            q.options.forEach((opt, idx) => {
+                const item = document.createElement('div');
+                item.className = 'OptionItem';
+                item.innerText = opt.text;
+                item.onclick = () => selectOption(item, opt.score);
+                optionsList.appendChild(item);
+            });
+        }
+
+        // 选择选项
+        function selectOption(element, score) {
+            // 清除之前的选择
+            const items = document.querySelectorAll('.OptionItem');
+            items.forEach(i => i.classList.remove('Active', 'Selected'));
+            
+            // 激活当前选择
+            element.classList.add('Selected');
+            selectedScore = score;
+
+            // 激活下一题按钮
+            document.getElementById('NextBtn').disabled = false;
+        }
+
+        // 下一题或结束
+        function nextQuestion() {
+            if (!selectedScore) return;
+
+            // 计分
+            scores[selectedScore]++;
+
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // 显示结果
+        function showResult() {
+            document.getElementById('ViewQuiz').classList.remove('Active');
+            document.getElementById('ViewResult').classList.add('Active');
+
+            // 根据分数由高到低排序获取4个字母组合
+            const sortedKeys = Object.keys(scores).sort((a, b) => {
+                if(scores[b] === scores[a]) return 0.5 - Math.random(); // 分数相同时随机排
+                return scores[b] - scores[a];
+            });
+            const resultCode = sortedKeys.join('');
+            
+            document.getElementById('ResultCode').innerText = resultCode;
+            
+            // 主格 AI 称号
+            const primaryAI = aiInfo[sortedKeys[0]].name;
+            document.getElementById('ViewResultTitle').innerHTML = `主导人格：<span style="color:#a855f7; font-weight:700;">${primaryAI}</span>`;
+
+            // 渲染排序介绍
+            const analysisSection = document.getElementById('AnalysisSection');
+            analysisSection.innerHTML = '';
+
+            sortedKeys.forEach((key, index) => {
+                const block = document.createElement('div');
+                block.className = 'AnalysisBlock';
+                
+                // 给冠亚季军加点特殊标识
+                let prefix = `NO.${index + 1} `;
+                if(index === 0) prefix = `👑 主要精神：`;
+                if(index === 3) prefix = `💤 最不沾边：`;
+
+                block.innerHTML = `
+                    <h4>${prefix} ${aiInfo[key].name}</h4>
+                    <p>${aiInfo[key].desc}</p>
+                `;
+                analysisSection.appendChild(block);
+            });
+        }
+
+        // 重新测试
+        function restartTest() {
+            currentQuestionIndex = 0;
+            scores = { 'C': 0, 'P': 0, 'G': 0, 'D': 0 };
+            document.getElementById('ViewResult').classList.remove('Active');
+            document.getElementById('ViewCover').classList.add('Active');
+        }
+    </script>
+</body>
+</html>
