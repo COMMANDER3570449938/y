@@ -2,14 +2,19 @@ export async function onRequest(context) {
   const { request } = context;
   const url = new URL(request.url);
   
+  
   const clientIP = request.headers.get("cf-connecting-ip") || "未知 IP";
 
+  
   const decodedSearchParams = decodeURIComponent(url.search);
   const decodedPathname = decodeURIComponent(url.pathname);
 
-  const sqlInjectionPattern = /(union\s+.*select|select\s+.*\s+from|insert\s+into|delete\s+from|update\s+.*set|(--|\/\*|\*\/)|'|"\s+or\s+|"\s+and\s+|'\s+or\s+|'\s+and\s+|exec\s+\(|concat\s*\()/i;
+  
+  const sqlInjectionPattern = /union\s+select|select\s+.*\s+from|insert\s+into|delete\s+from|update\s+.*set|--|\/\*|\*\/|'|"/i;
 
+  
   if (sqlInjectionPattern.test(decodedSearchParams) || sqlInjectionPattern.test(decodedPathname)) {
+    
     
     const htmlContent = `
 <!DOCTYPE html>
