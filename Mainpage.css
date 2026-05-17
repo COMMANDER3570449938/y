@@ -63,15 +63,16 @@
         }
 
         #MainContent {
-            opacity: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
-            transition: opacity 1s ease-in-out;
-        }
+           opacity: 0;
+           display: flex;
+           flex-direction: column;
+           justify-content: space-between;
+           align-items: center;
+           height: 100vh;
+           background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+           transition: opacity 1s ease-in-out;
+           padding: 40px 40px 30px 40px; 
+       }
 
         .ShowContent { opacity: 1 !important; }
 
@@ -143,9 +144,11 @@
         }
 
         .HomeWrapper {
-            text-align: center;
-            animation: fadeInUp 1.2s ease;
-        }
+           text-align: center;
+           margin-top: auto; 
+           margin-bottom: auto;
+           animation: fadeInUp 1.2s ease;
+       }
 
         .Title {
             font-size: 4rem;
@@ -214,25 +217,26 @@
         }
 
        .MainFooter {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            align-items: center;
-            animation: fadeInUp 1.5s ease;
-        }
+           width: 100%;
+           max-width: 1200px;
+           display: flex;
+           justify-content: flex-end; 
+           align-items: center;
+           animation: fadeInUp 1.5s ease;
+       }
 
         .FooterLink {
-            color: rgba(255, 255, 255, 0.35);
-            text-decoration: none;
-            font-size: 0.85rem;
-            letter-spacing: 0.15rem;
-            font-weight: 400;
-            transition: color 0.3s ease;
-        }
+           color: rgba(255, 255, 255, 0.35);
+           text-decoration: none;
+           font-size: 0.85rem;
+           letter-spacing: 0.15rem;
+           font-weight: 400;
+           transition: color 0.3s ease;
+       }
 
         .FooterLink:hover {
-            color: rgba(255, 255, 255, 0.9);
-        }
+           color: rgba(255, 255, 255, 0.9);
+       }
 
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(20px); }
