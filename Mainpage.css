@@ -1,11 +1,12 @@
 <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+       * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body, html {
             width: 100%;
             height: 100%;
             background-color: #555555;
             font-family: SF Pro Display, SF Pro Icons, Helvetica Neue, Helvetica, Arial, sans-serif;
+            overflow: hidden;
             color: white;
         }
 
@@ -61,19 +62,16 @@
             100% { opacity: 0; transform: scale(1.1) translateY(-10px); filter: blur(5px); }
         }
 
-        /* 核心修复：修改为 min-height，并允许内部垂直方向滚动 */
         #MainContent {
             opacity: 0;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            min-height: 100vh; /* 保证至少撑满一屏 */
-            height: auto;
-            overflow-y: auto;  /* 如果内容超出，允许内部安全滚动 */
+            height: 100vh;
+            position: relative; /* 为右下角伪装页尾提供绝对定位容器 */
             background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
             transition: opacity 1s ease-in-out;
-            padding: 60px 40px 40px 40px; 
         }
 
         .ShowContent { opacity: 1 !important; }
@@ -126,12 +124,6 @@
 
         .HomeWrapper {
             text-align: center;
-            margin-top: auto; 
-            margin-bottom: auto;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             animation: fadeInUp 1.2s ease;
         }
 
@@ -201,14 +193,14 @@
             border-color: rgba(255, 255, 255, 0.6);
         }
 
-        
         .MainFooter {
             position: absolute;
-            bottom: 30px; 
-            right: 40px; 
+            bottom: 30px;
+            right: 40px;
             display: flex;
             gap: 30px;
             animation: fadeInUp 1.5s ease;
+            z-index: 10;
         }
 
         .FooterLink {
@@ -218,10 +210,23 @@
             letter-spacing: 0.15rem;
             font-weight: 400;
             transition: color 0.3s ease;
+            white-space: nowrap; 
         }
 
         .FooterLink:hover {
             color: rgba(255, 255, 255, 0.9);
+        }
+
+        @media (max-width: 768px) {
+            .MainFooter {
+                bottom: 25px;
+                right: 25px; 
+                gap: 18px;  
+            }
+            .FooterLink {
+                font-size: 0.78rem;   
+                letter-spacing: 0.08rem; 
+            }
         }
 
         @keyframes fadeInUp {
