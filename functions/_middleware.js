@@ -29,7 +29,7 @@ export async function onRequest(context) {
     <div class="HomeWrapper">
         <h1 class="Title">你死定了</h1>
         <p class="Subtitle">您的操作对网站安全造成威胁</p>
-        <p>Your IP:${clientIP}</p>
+        <p class="Subtitle">Your IP:${clientIP}</p>
     </div>
 </div>
 </body>
