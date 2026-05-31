@@ -71,6 +71,7 @@ export async function onRequest(context) {
   if (
     publicPages.has(pathname) || 
     pathname === "/api/login" || 
+    pathname === "/api/signup" ||
     pathname.startsWith("/assets/")
   ) {
     return next(); // 直接放行
