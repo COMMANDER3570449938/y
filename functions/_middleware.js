@@ -17,7 +17,6 @@ export async function onRequest(context) {
   ]);
   
   if (
-  !pathname.startWith("/") ||
   publicPages.has(pathname) || 
   pathname === "/api/login" || 
   pathname === "/api/signup" ||  
