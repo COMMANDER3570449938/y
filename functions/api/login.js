@@ -24,7 +24,7 @@ export async function onRequestPost(context) {
     const data = await res.json();
 
     if (!res.ok) {
-      return new Response(JSON.stringify({ error: data.error_description || data.error || "认证失败" }), { status: 401 });
+      return new Response(JSON.stringify({ error: data.error_description || data.error || "Access Denied" }), { status: 401 });
     }
 
     // 获取 Supabase 返回的 JWT Token
