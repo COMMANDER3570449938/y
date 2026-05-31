@@ -84,7 +84,7 @@ export async function onRequest(context) {
   // 3. 如果没有 Token，直接重定向到登录页
   if (!token) {
     if (pathname.startsWith("/api/")) {
-      return new Response(JSON.stringify({ error: "Acess Denied" }), { status: 401 });
+      return new Response(JSON.stringify({ error: "Access Denied" }), { status: 401 });
     }
     return Response.redirect(`${url.origin}/login`, 302);
   }
