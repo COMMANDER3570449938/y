@@ -17,12 +17,13 @@ export async function onRequest(context) {
   ]);
   
   if (
-    publicPages.has(pathname) || 
-    pathname === "/api/login" || 
-    pathname === "/api/signup" ||  
-    pathname.startsWith("/assets/")
-  ) {
-    return next(); 
+  publicPages.has(pathname) || 
+  pathname === "/api/login" || 
+  pathname === "/api/signup" ||  
+  pathname.startsWith("/assets/")
+) {
+  return next(); 
+}
 
   const cookieHeader = request.headers.get("Cookie") || "";
   const match = cookieHeader.match(/sb-access-token=([^;]+)/);
