@@ -57,6 +57,7 @@ export async function onRequest(context) {
     "/index.html",
     "/login",
     "/login.html",
+    "/Mainpage.css",
     "/ai",
     "/ai.html",
     "/aiti",
