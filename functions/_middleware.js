@@ -5,15 +5,17 @@ export async function onRequest(context) {
   const publicPages = new Set([
     "/",               
     "/index.html",
+    "/Mainpage.css",
     "/login",
     "/login.html",
-    "/Mainpage.css",
     "/ai",
     "/ai.html",
     "/aiti",
     "/aiti.html",
     "/terms",
-    "/terms.html"
+    "/terms.html",
+    "/Cloudflare.png",
+    "/robots.txt"
   ]);
   
   if (
