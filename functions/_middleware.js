@@ -3,11 +3,14 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const pathname = url.pathname;
   const publicPages = new Set([
-    "/",               
+    "/",
+    "/index",
     "/index.html",
     "/Mainpage.css",
     "/login",
     "/login.html",
+    "/bio",
+    "/bio.html",
     "/ai",
     "/ai.html",
     "/aiti",
