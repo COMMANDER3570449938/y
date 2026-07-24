@@ -78,3 +78,21 @@
     return Response.redirect(`${url.origin}/login`, 302);
   }
 }*/
+export async function onRequest(context) {
+  const url = new URL(context.request.url);
+
+  // 1. Prevent an infinite redirect loop if already at the root
+  if (url.pathname === "/") {
+    return context.next();
+  }
+
+  // 2. Allow your images, CSS, JS, and favicons to load normally
+  const isStaticAsset = /\.(png)$/i.test(url.pathname);
+  if (isStaticAsset) {
+    return context.next();
+  }
+
+  // 3. Permanently redirect everything else to the home root page
+  url.pathname = "/";
+  return Response.redirect(url.toString(), 301);
+}
