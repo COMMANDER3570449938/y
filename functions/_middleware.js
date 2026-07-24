@@ -1,4 +1,4 @@
-export async function onRequest(context) {
+/*export async function onRequest(context) {
   const { request, next, env } = context;
   const url = new URL(request.url);
   const pathname = url.pathname;
@@ -77,4 +77,4 @@ export async function onRequest(context) {
     }
     return Response.redirect(`${url.origin}/login`, 302);
   }
-}
+}*/
